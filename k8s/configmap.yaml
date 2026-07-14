@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-orchestrator-config
+  namespace: cloud-orchestration
+data:
+  NODE_ENV: production
+  ORCHESTRATOR_MODE: simulation
+  DEFAULT_REGION: us-west-2
+  SLO_TARGET: "99.9"
+

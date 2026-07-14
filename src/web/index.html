@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud Infrastructure Orchestration</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">CI</span>
+        <div>
+          <strong>CloudOps</strong>
+          <small>AI Compute Control Plane</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#deploy">Deploy</a>
+        <a href="#clusters">Clusters</a>
+        <a href="#events">Events</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1>Automated Cloud Infrastructure Orchestration</h1>
+          <p>Terraform, Kubernetes, Jenkins, and container density controls for AI compute fleets.</p>
+        </div>
+        <button id="refreshButton" type="button">Refresh</button>
+      </header>
+
+      <section id="overview" class="metrics-grid" aria-label="Platform metrics">
+        <article><span>GPU Capacity</span><strong id="gpuCapacity">--</strong></article>
+        <article><span>Density Gain</span><strong id="densityGain">--</strong></article>
+        <article><span>Monthly Cost</span><strong id="monthlyCost">--</strong></article>
+        <article><span>Error Budget</span><strong id="errorBudget">--</strong></article>
+      </section>
+
+      <section id="deploy" class="panel">
+        <div class="section-head">
+          <h2>New Deployment</h2>
+          <p>Submit a production-style AI cluster plan through policy, quality, provisioning, and verification stages.</p>
+        </div>
+        <form id="deploymentForm" class="deploy-form">
+          <label>Cluster name<input name="clusterName" value="gpu-training-prod" required></label>
+          <label>Environment
+            <select name="environment">
+              <option value="prod">prod</option>
+              <option value="staging">staging</option>
+              <option value="dev">dev</option>
+            </select>
+          </label>
+          <label>Region
+            <select name="region">
+              <option value="us-west-2">us-west-2</option>
+              <option value="us-east-1">us-east-1</option>
+              <option value="eu-west-1">eu-west-1</option>
+              <option value="ap-south-1">ap-south-1</option>
+            </select>
+          </label>
+          <label>Instance type
+            <select name="instanceType">
+              <option value="p5.48xlarge">p5.48xlarge</option>
+              <option value="trn2.48xlarge">trn2.48xlarge</option>
+              <option value="g6.12xlarge">g6.12xlarge</option>
+            </select>
+          </label>
+          <label>Min nodes<input name="minSize" type="number" min="1" value="2" required></label>
+          <label>Max nodes<input name="maxSize" type="number" min="1" value="8" required></label>
+          <label>Density target<input name="containerDensityTarget" type="number" min="4" value="28" required></label>
+          <label class="check"><input name="enableJenkinsQualityGate" type="checkbox" checked> Jenkins quality gate</label>
+          <button type="submit">Create Deployment</button>
+        </form>
+        <div id="formMessage" class="message" role="status"></div>
+      </section>
+
+      <section class="content-grid">
+        <div id="clusters" class="panel">
+          <div class="section-head">
+            <h2>Clusters</h2>
+            <p>Current compute fleet health and capacity.</p>
+          </div>
+          <div id="clusterList" class="list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-head">
+            <h2>Deployments</h2>
+            <p>Pipeline progress across plan, provision, add-ons, and verification.</p>
+          </div>
+          <div id="deploymentList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="events" class="panel">
+        <div class="section-head">
+          <h2>Events</h2>
+          <p>Operational activity from deployment automation and optimization controls.</p>
+        </div>
+        <div id="eventList" class="events"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

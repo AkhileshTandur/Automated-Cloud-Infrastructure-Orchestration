@@ -1,0 +1,18 @@
+{
+  "name": "automated-cloud-infrastructure-orchestration",
+  "version": "1.0.0",
+  "description": "Production-style cloud infrastructure orchestration platform for AI compute cluster deployment workflows.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "lint": "node scripts/lint.js",
+    "validate:iac": "node scripts/validate-iac.js",
+    "check": "npm run lint && npm test && npm run validate:iac"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

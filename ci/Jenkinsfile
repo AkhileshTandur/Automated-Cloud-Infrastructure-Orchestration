@@ -1,0 +1,72 @@
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+
+  environment {
+    IMAGE_NAME = 'cloud-orchestrator'
+    KUBE_NAMESPACE = 'cloud-orchestration'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Quality Gate') {
+      steps {
+        sh 'npm ci || npm install'
+        sh 'npm run check'
+      }
+    }
+
+    stage('Container Build') {
+      steps {
+        sh 'docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .'
+      }
+    }
+
+    stage('Terraform Plan') {
+      steps {
+        dir('infra/terraform') {
+          sh 'terraform init -input=false'
+          sh 'terraform validate'
+          sh 'terraform plan -input=false -out=tfplan'
+        }
+      }
+    }
+
+    stage('Kubernetes Deploy') {
+      when {
+        branch 'main'
+      }
+      steps {
+        sh 'kubectl apply -f k8s/'
+        sh 'kubectl -n ${KUBE_NAMESPACE} rollout status deployment/cloud-orchestrator --timeout=180s'
+      }
+    }
+
+    stage('Post Deploy Verification') {
+      when {
+        branch 'main'
+      }
+      steps {
+        sh 'kubectl -n ${KUBE_NAMESPACE} get pods,svc,hpa'
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'infra/terraform/tfplan', allowEmptyArchive: true
+      junit testResults: 'reports/*.xml', allowEmptyResults: true
+    }
+  }
+}
+
